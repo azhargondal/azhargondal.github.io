@@ -1,0 +1,21 @@
+{
+  "_readme": "Fill in the null / empty fields, then run: node tools/cv/build.js. Empty fields are left out of the PDFs, never shown as blanks. The PDFs and this file are public, so only add personal data you are happy to publish.",
+  "name": "Azhar Mehmood",
+  "email": "azhar.gondal19@gmail.com",
+  "phone": "+92 345 8190067",
+  "website": "azhargondal.github.io",
+  "linkedin": "linkedin.com/in/azhar-mehmood19",
+  "location": { "en": "Pakistan", "de": "Pakistan" },
+  "updated": { "en": "December 2026", "de": "Dezember 2026" },
+
+  "photo": null,
+  "dateOfBirth": null,
+  "nationality": { "en": null, "de": null },
+  "maritalStatus": { "en": null, "de": null },
+  "noticePeriod": { "en": null, "de": null },
+  "education": [],
+  "languages": [],
+
+  "_educationExample": { "from": "09/2016", "to": "06/2020", "degree": { "en": "BSc Computer Science", "de": "Bachelor of Science, Informatik" }, "school": "University name, city" },
+  "_languageExample": { "name": { "en": "English", "de": "Englisch" }, "level": { "en": "Professional (C1)", "de": "Verhandlungssicher (C1)" } }
+}

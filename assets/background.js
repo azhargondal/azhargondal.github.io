@@ -5,6 +5,8 @@
   var ctx = canvas.getContext("2d");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var coarse = window.matchMedia("(pointer: coarse)").matches;
+
   var W, H, dpr;
   var mouse = { x: -9999, y: -9999, active: false };
   var particles = [];
@@ -92,7 +94,13 @@
     raf = requestAnimationFrame(frame);
   }
 
-  addEventListener("resize", resize);
+  // Phones fire resize whenever the address bar hides; only a width change needs a redraw.
+  var lastWidth = innerWidth;
+  addEventListener("resize", function () {
+    if (coarse && innerWidth === lastWidth) return;
+    lastWidth = innerWidth;
+    resize();
+  });
   addEventListener("mousemove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; });
   addEventListener("mouseout", function () { mouse.active = false; });
 
