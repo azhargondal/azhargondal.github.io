@@ -2,15 +2,6 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var coarse = window.matchMedia("(pointer: coarse)").matches;
 
-  /* ---------- loader ---------- */
-  window.addEventListener("load", function () {
-    setTimeout(function () {
-      var l = document.getElementById("loader");
-      if (l) l.classList.add("done");
-      document.body.classList.add("loaded");
-    }, 1700);
-  });
-
   /* ---------- mouse-follow glow ---------- */
   var glow = document.getElementById("mouse-glow");
   if (!coarse && glow) {
@@ -99,30 +90,8 @@
         entry.target.classList.add("in");
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.08 });
   revealEls.forEach(function (el) { revealObserver.observe(el); });
-
-  /* ---------- counters ---------- */
-  if (!reduce) document.querySelectorAll("[data-count]").forEach(function (el) { el.textContent = "0"; });
-  var countersDone = {};
-  var counterObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting && !reduce && !countersDone[entry.target.id]) {
-        countersDone[entry.target.id] = true;
-        entry.target.querySelectorAll("[data-count]").forEach(function (el) {
-          var target = parseFloat(el.dataset.count);
-          var dur = 1500, start = performance.now();
-          (function tick(now) {
-            var p = Math.min((now - start) / dur, 1);
-            var val = target * (1 - Math.pow(1 - p, 3));
-            el.textContent = Number.isInteger(target) ? Math.round(val) : val.toFixed(1);
-            if (p < 1) requestAnimationFrame(tick); else el.textContent = target;
-          })(performance.now());
-        });
-      }
-    });
-  }, { threshold: 0.2 });
-  sections.forEach(function (s) { if (s.id) counterObserver.observe(s); });
 
   /* ---------- scroll progress bar ---------- */
   var progress = document.getElementById("progress");
@@ -151,7 +120,7 @@
   /* ---------- back to top ---------- */
   var toTop = document.querySelector(".to-top");
   if (toTop) toTop.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   });
 
   /* ---------- year ---------- */
@@ -198,11 +167,12 @@
       tbody.scrollTop = tbody.scrollHeight;
     }
     var commands = {
-      help: "available: help, about, skills, experience, projects, contact, social, clear, sudo, theme",
-      about: "Azhar Mehmood — Software Engineer in Test.\n5+ yrs of QA automation (Python, Selenium, Appium)\nand AI-powered automation on Microsoft Azure.",
-      skills: "Selenium · Appium · Puppeteer · Pytest · Postman · JMeter\nPython · C# · TypeScript · FastAPI · .NET 8\nAzure · Azure DevOps · Docker · Kubernetes · CI/CD",
+      help: "available: help, about, skills, experience, projects, cv, contact, social, clear, sudo, theme",
+      about: "Azhar Mehmood — Software Engineer in Test.\n6+ yrs of QA automation (Playwright, Selenium, Appium)\nand AI agents on Microsoft Azure.",
+      skills: "Playwright · Selenium · Appium · Puppeteer · Pytest · Postman · JMeter\nPython · C# · TypeScript · FastAPI · .NET 8\nAzure · Azure DevOps · Docker · Kubernetes · CI/CD",
       experience: "2023–now  Software Engineer in Test · OZ Digital Consulting\n2021–2023 QA Engineer · OZ Digital Consulting\n2020–2021 Jr. QA Engineer · Spartans Innovations",
-      projects: "1. AI Marketing Bot — Azure OpenAI lead-gen pipeline\n   type 'open' to jump to Projects",
+      projects: "1. Source code to test suite, with agents\n2. AI Marketing Bot, Azure OpenAI lead-gen pipeline\n3. Java UI suite, moved to Playwright\n   type 'open' to jump to Projects",
+      cv: "English · Deutsch · Gulf format\ntype 'open cv' to jump to the downloads",
       contact: "email: azhar.gondal19@gmail.com\nlinkedin: /in/azhar-mehmood19\nphone: +92 345 8190067",
       social: "github.com/azhargondal · linkedin.com/in/azhar-mehmood19",
       sudo: "nice try 😏 — you don't have root here.",
@@ -214,9 +184,9 @@
       if (!cmd) return;
       if (cmd === "clear") { tbody.innerHTML = ""; return; }
       if (cmd.startsWith("open")) {
-        var el = document.getElementById("projects");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-        print("opening projects…");
+        var id = cmd.slice(4).trim() === "cv" ? "cv" : "projects";
+        document.getElementById(id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        print("opening " + id + "…");
         return;
       }
       if (commands.hasOwnProperty(cmd)) print(esc(commands[cmd]));
