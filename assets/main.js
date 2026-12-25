@@ -168,11 +168,11 @@
     }
     var commands = {
       help: "available: help, about, skills, experience, projects, cv, contact, social, clear, sudo, theme",
-      about: "Azhar Mehmood — Software Engineer in Test.\n6+ yrs of QA automation (Playwright, Selenium, Appium)\nand AI agents on Microsoft Azure.",
-      skills: "Playwright · Selenium · Appium · Puppeteer · Pytest · Postman · JMeter\nPython · C# · TypeScript · FastAPI · .NET 8\nAzure · Azure DevOps · Docker · Kubernetes · CI/CD",
-      experience: "2023–now  Software Engineer in Test · OZ Digital Consulting\n2021–2023 QA Engineer · OZ Digital Consulting\n2020–2021 Jr. QA Engineer · Spartans Innovations",
-      projects: "1. Source code to test suite, with agents\n2. AI Marketing Bot, Azure OpenAI lead-gen pipeline\n3. Java UI suite, moved to Playwright\n   type 'open' to jump to Projects",
-      cv: "English · Deutsch · Gulf format\ntype 'open cv' to jump to the downloads",
+      about: "Azhar Mehmood — QA Automation Engineer, Lahore.\n6+ yrs of QA automation (Playwright, Selenium, Appium)\nand AI agents on Microsoft Azure.",
+      skills: "Playwright · Selenium WebDriver · Appium · Pytest · Allure\nPostman · Swagger UI · JMeter · SQL\nPython · TypeScript · JavaScript · C# · Java\nAzure DevOps · Docker · Azure Data Factory",
+      experience: "2021–now   QA Automation Engineer · OZ Digital Consulting\n2020–2021  Quality Assurance Engineer · Spartans Innovations",
+      projects: "1. Source code to test suite, with agents\n2. AI Marketing Bot, Azure OpenAI lead-gen pipeline\n3. Owwll, FitiAR, Java to Playwright\n   type 'open' to jump to Projects",
+      cv: "one PDF, two pages\ntype 'open cv' to jump to the download",
       contact: "email: azhar.gondal19@gmail.com\nlinkedin: /in/azhar-mehmood19\nphone: +92 345 8190067",
       social: "github.com/azhargondal · linkedin.com/in/azhar-mehmood19",
       sudo: "nice try 😏 — you don't have root here.",
